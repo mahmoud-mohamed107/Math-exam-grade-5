@@ -1,0 +1,648 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Unit 1 Decimals Exam</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: one calm column like an exam booklet. Sticky progress bar, question cards, then a parent report view. */
+:root {
+  --bg: #eef3fa;
+  --grid-line: #dbe5f3;
+  --surface: #ffffff;
+  --surface-2: #f4f7fc;
+  --ink: #14213d;
+  --muted: #566783;
+  --line: #d3deee;
+  --accent: #1d4ed8;
+  --accent-ink: #ffffff;
+  --accent-soft: #e0e9ff;
+  --pencil: #f2b705;
+  --medium: #0b7a75;
+  --medium-soft: #d9f2f0;
+  --hard: #c2410c;
+  --hard-soft: #ffe8da;
+  --good: #14794a;
+  --good-soft: #dcf5e8;
+  --bad: #bf2f2f;
+  --bad-soft: #fde4e2;
+  --warn-soft: #fff4cc;
+  --grid-on: #8fb2ff;
+  --grid-off: #ffffff;
+  --grid-edge: #9fb2d3;
+  --grid-x: #bf2f2f;
+  --font-head: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1526; --grid-line: #17223a; --surface: #162038; --surface-2: #1c2846;
+    --ink: #e9efff; --muted: #a2b2d1; --line: #2c3c60;
+    --accent: #7aa5ff; --accent-ink: #0b1226; --accent-soft: #22335f;
+    --pencil: #f5c33b;
+    --medium: #4fd1c7; --medium-soft: #12383a; --hard: #ff9a6b; --hard-soft: #43251a;
+    --good: #5fdc9a; --good-soft: #14382a; --bad: #ff8f8f; --bad-soft: #432024; --warn-soft: #3d3413;
+    --grid-on: #4e78d6; --grid-off: #101a31; --grid-edge: #3b4f7a; --grid-x: #ff8f8f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1526; --grid-line: #17223a; --surface: #162038; --surface-2: #1c2846;
+  --ink: #e9efff; --muted: #a2b2d1; --line: #2c3c60;
+  --accent: #7aa5ff; --accent-ink: #0b1226; --accent-soft: #22335f;
+  --pencil: #f5c33b;
+  --medium: #4fd1c7; --medium-soft: #12383a; --hard: #ff9a6b; --hard-soft: #43251a;
+  --good: #5fdc9a; --good-soft: #14382a; --bad: #ff8f8f; --bad-soft: #432024; --warn-soft: #3d3413;
+  --grid-on: #4e78d6; --grid-off: #101a31; --grid-edge: #3b4f7a; --grid-x: #ff8f8f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--surface); z-index: 20; }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 20px 56px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; text-wrap: balance; margin: 0; }
+button { font-family: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* header */
+.masthead { padding: 8px 4px 18px; }
+.eyebrow { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.masthead h1 { font-size: clamp(30px, 7vw, 42px); margin-top: 4px; }
+.masthead p { color: var(--muted); margin: 6px 0 0; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 700; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.intro { display: grid; gap: 14px; margin-bottom: 18px; }
+.intro ul { margin: 0; padding-left: 20px; color: var(--muted); }
+.intro li { margin: 3px 0; }
+.namefield { display: grid; gap: 4px; }
+.namefield label { font-weight: 800; font-size: 14px; }
+.namefield input { font: inherit; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface-2); color: var(--ink); max-width: 360px; }
+
+/* sticky progress */
+.progress { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 15; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; display: grid; gap: 6px; box-shadow: 0 2px 0 var(--line); }
+.progress-row { display: flex; justify-content: space-between; font-weight: 800; font-size: 14px; }
+.bar { height: 10px; background: var(--accent-soft); border-radius: 99px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .25s; }
+
+/* questions */
+.q { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 16px; scroll-margin-top: 90px; }
+.q-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.qnum { font-family: var(--font-head); font-weight: 700; font-size: 20px; background: var(--pencil); color: #2b2100; border-radius: 10px; min-width: 42px; height: 38px; display: grid; place-items: center; padding: 0 10px; }
+.badge { font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; }
+.badge.Medium { background: var(--medium-soft); color: var(--medium); }
+.badge.Hard { background: var(--hard-soft); color: var(--hard); }
+.lessontag { font-size: 13px; color: var(--muted); font-weight: 700; margin-left: auto; }
+.qtext { font-size: 18px; font-weight: 700; margin: 0 0 12px; overflow-wrap: anywhere; }
+.hint { font-size: 14px; font-weight: 800; color: var(--accent); margin: -4px 0 10px; }
+.opts { display: grid; gap: 8px; }
+.opt { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; cursor: pointer; background: var(--surface-2); min-width: 0; transition: border-color .12s, background .12s; }
+.opt:hover { border-color: var(--accent); }
+.opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.opt .mark { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); display: grid; place-items: center; font-family: var(--font-head); font-weight: 700; font-size: 16px; }
+.opt.multi .mark { border-radius: 9px; }
+.opt .otext { min-width: 0; overflow-wrap: anywhere; font-weight: 600; font-size: 17px; }
+.opt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.opt:has(input:checked) .mark { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.opt:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; font-size: .85em; margin: 0 2px; }
+.frac > span:first-child { border-bottom: 2px solid currentColor; padding: 0 3px 1px; }
+.blank { display: inline-block; width: 1.5em; height: 1.2em; border: 2px solid currentColor; border-radius: 4px; vertical-align: -0.2em; margin: 0 2px; }
+.visual { margin: 4px 0 14px; padding: 12px; background: var(--surface-2); border: 1px dashed var(--grid-edge); border-radius: 12px; }
+.visual svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.grids { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; }
+.grids figure { margin: 0; text-align: center; font-size: 13px; color: var(--muted); font-weight: 700; }
+.legend { text-align: center; font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+/* submit */
+.submitbox { display: grid; gap: 14px; }
+.chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; }
+.chip { height: 38px; border-radius: 9px; border: 2px solid var(--line); background: var(--surface-2); color: var(--muted); font-weight: 800; cursor: pointer; }
+.chip.done { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn { font-weight: 800; font-size: 17px; border-radius: 12px; border: 2px solid var(--accent); background: var(--accent); color: var(--accent-ink); padding: 12px 22px; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:hover { filter: brightness(1.06); }
+.btnrow { display: flex; flex-wrap: wrap; gap: 10px; }
+.warn { background: var(--warn-soft); border: 2px solid var(--pencil); border-radius: 12px; padding: 14px; display: grid; gap: 10px; }
+
+/* report */
+.report > section { margin-bottom: 16px; }
+.scorecard { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; }
+.ring { width: 132px; height: 132px; position: relative; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .t { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-family: var(--font-head); }
+.ring .t b { font-size: 34px; line-height: 1; }
+.ring .t span { font-size: 14px; color: var(--muted); }
+.scorecard h2 { font-size: 24px; }
+.scorecard p { margin: 6px 0 0; color: var(--muted); }
+.pct { font-family: var(--font-head); font-weight: 700; color: var(--accent); }
+.report h3 { font-size: 21px; margin-bottom: 12px; }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.mini { background: var(--surface-2); border-radius: 12px; padding: 12px 14px; }
+.mini b { font-family: var(--font-head); font-size: 24px; }
+.lrow { display: grid; grid-template-columns: minmax(0, 1fr) 90px; gap: 6px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.lrow:first-of-type { border-top: 0; }
+.lname { font-weight: 700; min-width: 0; }
+.lname small { display: block; color: var(--muted); font-weight: 600; }
+.lscore { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+.lbar { grid-column: 1 / -1; height: 10px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.lbar i { display: block; height: 100%; border-radius: 99px; }
+.lbar i.strong { background: var(--good); } .lbar i.mid { background: var(--pencil); } .lbar i.weak { background: var(--bad); }
+.status { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; padding: 2px 8px; border-radius: 99px; margin-left: 6px; }
+.status.strong { background: var(--good-soft); color: var(--good); }
+.status.mid { background: var(--warn-soft); color: var(--ink); }
+.status.weak { background: var(--bad-soft); color: var(--bad); }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.list li { padding-left: 28px; position: relative; }
+.list.ok li::before { content: "✓"; position: absolute; left: 0; color: var(--good); font-weight: 800; }
+.list.no li::before { content: "✗"; position: absolute; left: 0; color: var(--bad); font-weight: 800; }
+.weakitem { border: 1px solid var(--line); border-left: 6px solid var(--bad); border-radius: 12px; padding: 12px 14px; background: var(--surface-2); display: grid; gap: 6px; margin-bottom: 10px; }
+.weakitem .topic { font-weight: 800; }
+.weakitem .meta { font-size: 14px; color: var(--muted); font-weight: 700; }
+.ans { display: flex; flex-wrap: wrap; gap: 6px 14px; font-weight: 700; }
+.ans .bad { color: var(--bad); } .ans .good { color: var(--good); }
+.slip { background: var(--warn-soft); border-radius: 10px; padding: 8px 10px; font-size: 15px; }
+.work { font-size: 15px; color: var(--muted); }
+.rec { border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 10px; background: var(--surface-2); }
+.rec h4 { margin: 0 0 6px; font-family: var(--font-head); font-size: 18px; }
+.rec ul { margin: 6px 0; padding-left: 20px; }
+.example { background: var(--accent-soft); border-radius: 10px; padding: 8px 12px; font-weight: 700; margin-top: 8px; font-size: 16px; }
+details.review > summary { cursor: pointer; font-family: var(--font-head); font-size: 21px; font-weight: 600; }
+.rv { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.rv .n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+.rv .n.c { background: var(--good-soft); color: var(--good); } .rv .n.w { background: var(--bad-soft); color: var(--bad); }
+.rv p { margin: 0; overflow-wrap: anywhere; }
+.rv .sub { font-size: 14px; color: var(--muted); }
+textarea.copybox { width: 100%; min-height: 160px; font: 14px/1.4 ui-monospace, Menlo, monospace; background: var(--surface-2); color: var(--ink); border: 2px solid var(--line); border-radius: 10px; padding: 10px; }
+.note { font-size: 14px; color: var(--muted); }
+.foot { margin-top: 26px; }
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .scorecard { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .lessontag { margin-left: 0; width: 100%; }
+  .q { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="eyebrow">Grade 5 Mathematics · Theme One</div>
+    <h1>Unit 1 Decimals Exam</h1>
+    <p>Decimal Place Value and Computation: Concept 1 (Lessons 1–5) and Concept 2 (Lessons 6–11)</p>
+    <div class="facts">
+      <span class="fact">20 questions</span>
+      <span class="fact">6 Medium · 14 Hard</span>
+      <span class="fact">1 point each</span>
+    </div>
+  </header>
+
+  <main id="examView">
+    <section class="card intro" aria-label="Instructions">
+      <ul>
+        <li>Choose <b>one</b> answer for each question. Question 7 asks for <b>two</b> answers.</li>
+        <li>Work on paper first, without a calculator. You can change an answer until you submit.</li>
+        <li>A question left blank scores 0. When you finish, a report for your parent appears.</li>
+      </ul>
+      <div class="namefield">
+        <label for="studentName">Student name (optional, shown on the report)</label>
+        <input id="studentName" type="text" autocomplete="off" maxlength="40" placeholder="Type your name">
+      </div>
+    </section>
+
+    <div class="progress" aria-live="polite">
+      <div class="progress-row"><span id="progText">0 of 20 answered</span><span id="progPct">0%</span></div>
+      <div class="bar"><i id="progBar" style="width:0%"></i></div>
+    </div>
+
+    <div id="questions"></div>
+
+    <section class="card submitbox" aria-label="Submit">
+      <h3>Ready to hand in?</h3>
+      <div class="chips" id="chips" aria-label="Question tracker"></div>
+      <p class="note" style="margin:0">Filled squares are answered. Tap a number to jump to that question.</p>
+      <div id="warnSlot"></div>
+      <div class="btnrow"><button class="btn" id="submitBtn" type="button">Submit exam</button></div>
+    </section>
+  </main>
+
+  <main id="reportView" class="report" hidden></main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Lessons (Unit 1 only) ---------- */
+  var LESSONS = {
+    L1:  { name: "Lesson 1", title: "Decimals to the Thousandths Place", concept: 1,
+      advice: [
+        "Write the number in a place-value chart (ones · tenths · hundredths · thousandths) and read each digit's place aloud.",
+        "Practise three numbers a day: name the place and the value of every digit.",
+        "Remember that zeros on the right do not change a decimal: 3.05 = 3.050."
+      ],
+      example: "In 6,354.792 the 9 is in the hundredths place, so its value is 0.09. And 3,050 thousandths = 3.05." },
+    L23: { name: "Lessons 2 & 3", title: "Place Value Shuffle · Composing and Decomposing", concept: 1,
+      advice: [
+        "Multiplying by 10, 100, 1,000 moves every digit left 1, 2, 3 places. Dividing moves them right. The digits move, not the point.",
+        "To compose, put each part under its own column of a place-value chart, then read the number across.",
+        "To decompose, check each piece by adding it back. Several different splits can be right."
+      ],
+      example: "6.2 ÷ 100 = 0.062 (the 6 moves from 6 to 0.06). And 40 + 7 + 0.5 + 0.03 + 0.006 = 47.536." },
+    L4:  { name: "Lesson 4", title: "Comparing Decimals", concept: 1,
+      advice: [
+        "Line up the decimal points and add zeros so every number has the same number of decimal places.",
+        "Compare digit by digit from the left. The first place where they differ decides.",
+        "Turn words and fractions into standard form before comparing."
+      ],
+      example: "0.3, 3 tenths 5 thousandths, 31/100, 0.35 become 0.300, 0.305, 0.310, 0.350. Least to greatest is easy to read." },
+    L5:  { name: "Lesson 5", title: "Rounding Decimals", concept: 1,
+      advice: [
+        "Underline the place you are rounding to, then circle the digit to its right. 5 or more rounds up, less than 5 stays.",
+        "Watch for 9s. Rounding up a 9 carries to the next place (29.996 → 30.00).",
+        "Rounding to the tenth leaves 1 decimal digit, to the hundredth 2, to the thousandth 3."
+      ],
+      example: "5.296 ≈ 5.30 (hundredth). The thousandths digit 6 is 5 or more, so 5.29 becomes 5.30." },
+    L67: { name: "Lessons 6 & 7", title: "Estimating Decimal Sums · Modeling Addition", concept: 2,
+      advice: [
+        "Estimate first. Round, use front-end digits, or use the benchmarks 0, 0.5 and 1.",
+        "Rounding to a smaller place gives a closer estimate than front-end.",
+        "To add exactly, line up the decimal points, fill gaps with zeros, and add from the right."
+      ],
+      example: "4.62 + 3.48: rounding gives 5 + 3 = 8 (close to 8.10). Front-end gives 4 + 3 = 7 (farther away)." },
+    L810:{ name: "Lessons 8 to 10", title: "Modeling, Estimating and Subtracting Decimals", concept: 2,
+      advice: [
+        "Line up the points and write zeros so both numbers have the same decimal places, then regroup from the right.",
+        "Check every subtraction with addition: difference + smaller number = bigger number.",
+        "Change both amounts to the same unit first (tenths, hundredths and thousandths are different units)."
+      ],
+      example: "20 − 8.475 = 11.525 because 20.000 − 8.475 works, and 11.525 + 8.475 = 20." },
+    L11: { name: "Lesson 11", title: "Decimal Story Problems", concept: 2,
+      advice: [
+        "Use four steps: Read, Plan, Solve, Check. Underline the question and circle the units.",
+        "Look for the hidden question. Some stories need a first answer before the final one.",
+        "Convert units before calculating (100 piasters = 1 L.E.). Then estimate to check the answer makes sense."
+      ],
+      example: "Pay 85.75 L.E. + 4,250 piasters (42.50 L.E.) = 128.25 L.E. from 200 L.E. leaves 71.75 L.E." }
+  };
+  var LESSON_ORDER = ["L1", "L23", "L4", "L5", "L67", "L810", "L11"];
+
+  /* ---------- Questions ---------- */
+  var Q = [
+    { lesson: "L1", diff: "Medium", skill: "Equivalent forms of a decimal (words, units, extra zeros)",
+      text: "Which of the following is NOT equal to 3.050?",
+      options: ["3 ones and 5 hundredths", "3 + 0.05", "3,050 thousandths", "3 ones and 5 thousandths"], correct: [3],
+      explain: "3 ones and 5 thousandths = 3.005. The others all equal 3.05 (and 3.050 = 3.05).",
+      slips: ["This one IS equal to 3.050. Extra zeros on the right do not change a decimal.", "This one IS equal to 3.050. 3 + 0.05 = 3.05.", "This one IS equal to 3.050. 3,050 thousandths = 3050 ÷ 1000 = 3.05.", null] },
+    { lesson: "L1", diff: "Hard", skill: "Value of a digit, and a digit worth 10 times more",
+      text: "In 8.462, the digit 6 has a value of 0.06. In which number does the digit 6 have a value exactly 10 times as large?",
+      options: ["3.164", "6.145", "5.614", "2.416"], correct: [2],
+      explain: "10 × 0.06 = 0.6, so we need a 6 in the tenths place: 5.614.",
+      slips: ["The 6 in 3.164 is in the hundredths place, so it is worth 0.06 again (the same value).", "The 6 in 6.145 is in the ones place and is worth 6, which is 100 times 0.06.", null, "The 6 in 2.416 is in the thousandths place and is worth 0.006, ten times smaller."] },
+    { lesson: "L1", diff: "Hard", skill: "Reading unit form with regrouping (17 tenths)",
+      text: "What is the value of 4 ones + 17 tenths + 5 hundredths?",
+      options: ["5.75", "4.175", "5.075", "4.755"], correct: [0],
+      explain: "17 tenths = 1.7, so 4 + 1.7 + 0.05 = 5.75.",
+      slips: [null, "17 tenths is more than one whole (10 tenths = 1). It is 1 one and 7 tenths, so it adds to the ones.", "17 tenths = 1.7, not 1.07.", "17 tenths = 1.7. Regroup it: 4 + 1.7 + 0.05."] },
+    { lesson: "L23", diff: "Hard", skill: "Finding the missing power of ten (× and ÷ by 10, 100, 1,000)",
+      text: "Find the missing number:\n6.4 × ☐ = 6,400 ÷ 10",
+      options: ["10", "100", "1,000", "10,000"], correct: [1],
+      explain: "6,400 ÷ 10 = 640. And 6.4 × 100 = 640 (each digit moves two places left).",
+      slips: ["6.4 × 10 = 64. The right side is 640, so a bigger multiplier is needed.", null, "6.4 × 1,000 = 6,400. That is the number before dividing by 10.", "6.4 × 10,000 = 64,000. Too large."] },
+    { lesson: "L23", diff: "Medium", skill: "How a digit's value changes when dividing by 1,000",
+      text: "Mazen divided 4,538 by 1,000. In his answer, what is the value of the digit 5?",
+      options: ["0.005", "0.05", "0.5", "5"], correct: [2],
+      explain: "4,538 ÷ 1,000 = 4.538. The 5 started as 500 (hundreds) and moved 3 places right to the tenths place: 0.5.",
+      slips: ["Count the places: the 5 is in the hundreds, and moves 3 places right, landing in the tenths.", "Count the places: the 5 is in the hundreds, and moves 3 places right, landing in the tenths.", null, "The 5 is not worth 5 any more. Divide: 4,538 ÷ 1,000 = 4.538, where 5 is in the tenths place."] },
+    { lesson: "L23", diff: "Hard", skill: "Composing a decimal from mixed expanded and fraction form",
+      text: "Which number equals\n7 + 3/100 + 0.5 + 40 + 6/1000 ?",
+      options: ["47.536", "47.356", "74.536", "47.563"], correct: [0],
+      explain: "Whole parts: 7 + 40 = 47. Decimal parts: 0.5 + 0.03 + 0.006 = 0.536. Together: 47.536.",
+      slips: [null, "3/100 is 3 hundredths (0.03), not 3 tenths.", "7 + 40 = 47, not 74.", "6/1000 is 6 thousandths (0.006) and 3/100 is 3 hundredths (0.03). Put each part under its own place."] },
+    { lesson: "L23", diff: "Hard", type: "multi", skill: "Decomposing a decimal in more than one way",
+      text: "Select the TWO correct ways to decompose 508.074.",
+      hint: "Select two answers", options: ["500 + 8 + 0.07 + 0.004", "508 + 0.74", "500 + 8.07 + 0.004", "500 + 8 + 0.7 + 0.04"], correct: [0, 2],
+      explain: "500 + 8 + 0.07 + 0.004 = 508.074, and 500 + 8.07 + 0.004 = 508.074. The other two both make 508.74.",
+      slips: ["Check by adding back.", "508 + 0.74 = 508.74. The 7 in 508.074 is in the hundredths place, not the tenths.", "Check by adding back.", "500 + 8 + 0.7 + 0.04 = 508.74. The 7 should be worth 0.07."] },
+    { lesson: "L4", diff: "Medium", skill: "Comparing decimals in words, fractions and standard form",
+      text: "Which of the following statements is TRUE?",
+      options: ["9 hundredths > 0.9", "2 ones and 5 thousandths < 2.05", "18 tenths = 1.08", "7.30 < 7.03"], correct: [1],
+      explain: "2 ones and 5 thousandths = 2.005, which is less than 2.05. The others are false: 0.09 < 0.9, 18 tenths = 1.8, and 7.30 > 7.03.",
+      slips: ["9 hundredths = 0.09, which is smaller than 0.9.", null, "18 tenths = 1.8, not 1.08.", "7.30 has 3 tenths and 7.03 has 0 tenths, so 7.30 is greater."] },
+    { lesson: "L4", diff: "Hard", skill: "Ordering decimals written in different forms",
+      text: "Arrange these numbers from LEAST to GREATEST:\n0.35 , 3 tenths and 5 thousandths , 31/100 , 0.3",
+      options: ["0.35 , 31/100 , 3 tenths and 5 thousandths , 0.3", "0.3 , 31/100 , 3 tenths and 5 thousandths , 0.35", "0.3 , 3 tenths and 5 thousandths , 31/100 , 0.35", "3 tenths and 5 thousandths , 0.3 , 31/100 , 0.35"], correct: [2],
+      explain: "Write each with 3 decimal places: 0.300, 0.305, 0.310, 0.350. Least to greatest: 0.3, 3 tenths and 5 thousandths, 31/100, 0.35.",
+      slips: ["This list goes from greatest to least, but the question asks least to greatest.", "31/100 = 0.310 is bigger than 0.305, so it comes after 3 tenths and 5 thousandths.", null, "0.3 = 0.300 is smaller than 0.305, so it must come first."] },
+    { lesson: "L4", diff: "Hard", skill: "Finding a missing digit that makes a comparison true",
+      text: "What is the GREATEST digit that can replace the ☐ to make this true?\n3.7☐5 < 3.784",
+      options: ["9", "8", "6", "7"], correct: [3],
+      explain: "With 7: 3.775 < 3.784 (true). With 8: 3.785 is greater than 3.784, because the thousandths 5 > 4. So 7 is the greatest.",
+      slips: ["3.795 is greater than 3.784.", "3.785 vs 3.784: hundredths tie (8 = 8), so compare thousandths: 5 > 4. It is greater, not less.", "6 works (3.765 < 3.784) but it is not the greatest digit that works.", null] },
+    { lesson: "L5", diff: "Medium", skill: "Rounding to the nearest hundredth (finding the number)",
+      text: "Which of these numbers becomes 5.30 when rounded to the nearest hundredth?",
+      options: ["5.296", "5.294", "5.306", "5.314"], correct: [0],
+      explain: "5.296 → thousandths digit 6 is 5 or more, so 5.29 rounds up to 5.30. The others round to 5.29, 5.31 and 5.31.",
+      slips: [null, "5.294 rounds down to 5.29 because the thousandths digit 4 is less than 5.", "5.306 rounds up to 5.31 because the thousandths digit 6 is 5 or more.", "5.314 rounds down to 5.31."] },
+    { lesson: "L5", diff: "Hard", skill: "Rounding with carrying across 9s (tenth and hundredth)",
+      text: "Ali rounds 29.996 to the nearest tenth. Sara rounds 29.996 to the nearest hundredth. What is the difference between their answers?",
+      options: ["0.1", "0.01", "0", "0.001"], correct: [2],
+      explain: "To the tenth: 30.0. To the hundredth: 30.00. Both are 30, so the difference is 0.",
+      slips: ["Both answers carry up: 29.996 ≈ 30.0 and ≈ 30.00. They are equal.", "Both answers carry up: 29.996 ≈ 30.0 and ≈ 30.00. They are equal.", null, "Both answers carry up: 29.996 ≈ 30.0 and ≈ 30.00. They are equal."] },
+    { lesson: "L5", diff: "Hard", skill: "Greatest decimal from given digits, then rounding",
+      text: "Using each of the digits 6, 1, 8 and 4 exactly once after the decimal point, Nada wrote the greatest possible decimal less than 1. What is her number rounded to the nearest thousandth?",
+      options: ["0.865", "0.864", "0.147", "0.146"], correct: [1],
+      explain: "Greatest: put the digits in descending order: 0.8641. The digit after the thousandths is 1 (less than 5), so it rounds to 0.864.",
+      slips: ["0.8641 has a 1 after the thousandths digit, so the 4 stays a 4.", null, "0.147 comes from the SMALLEST arrangement (0.1468). Nada wrote the greatest.", "0.146 is from the smallest arrangement and is not rounded correctly either."] },
+    { lesson: "L67", diff: "Hard", skill: "Judging estimation strategies for sums (rounding vs front-end)",
+      text: "Karim estimates 4.62 + 3.48 by rounding each number to the nearest whole number. Mona uses front-end estimation (keeping only the first digit). The exact sum is 8.10. Which statement is correct?",
+      options: ["Karim gets 8 and Mona gets 7, so Karim's estimate is closer.", "Karim gets 8 and Mona gets 7, so Mona's estimate is closer.", "Karim gets 9 and Mona gets 7, so Mona's estimate is closer.", "Both get 8, so the estimates are equally close."], correct: [0],
+      explain: "Karim: 5 + 3 = 8. Mona: 4 + 3 = 7. The exact sum is 8.10, so 8 is closer than 7.",
+      slips: [null, "8 is only 0.10 from 8.10, while 7 is 1.10 away. Karim is closer.", "Check the rounding: 4.62 ≈ 5 and 3.48 ≈ 3, so Karim gets 8, not 9.", "Front-end keeps only the first digits: 4 + 3 = 7, not 8."] },
+    { lesson: "L67", diff: "Medium", skill: "Adding three decimals with different place values",
+      text: "Find 7.8 + 4.65 + 0.075.",
+      options: ["13.2", "11.805", "12.45", "12.525"], correct: [3],
+      explain: "7.800 + 4.650 + 0.075 = 12.525. Line up the decimal points and add zeros.",
+      slips: ["That treats 0.075 as 0.75. Line up the points first.", "That treats 7.8 as 7.08. Line up the decimal points.", "12.45 is only 7.8 + 4.65. The third number was left out.", null] },
+    { lesson: "L810", diff: "Medium", skill: "Subtracting across units (tenths − thousandths)",
+      text: "7 tenths − 38 thousandths = ______ thousandths",
+      options: ["320", "662", "738", "66.2"], correct: [1],
+      explain: "7 tenths = 700 thousandths. 700 − 38 = 662 thousandths (0.662).",
+      slips: ["That treats 38 as 38 hundredths. The unit here is thousandths.", null, "That adds instead of subtracting.", "The answer is a count of thousandths: 0.662 = 662 thousandths."] },
+    { lesson: "L810", diff: "Hard", skill: "Modeling subtraction on hundredths grids",
+      text: "Look at the model. The shaded squares show the starting amount, and the squares with ✕ are taken away. Which subtraction sentence matches the model?",
+      visual: { type: "grids", grids: [{ shaded: 100, crossed: 48 }, { shaded: 35, crossed: 0 }],
+        alt: "Two 10 by 10 grids. The first grid is completely shaded and 48 of its squares are crossed out. The second grid has 35 squares shaded.",
+        legend: "Each big square is 1 whole. Each small square is 0.01." },
+      options: ["1.35 − 0.48 = 0.87", "1.35 − 0.48 = 0.93", "1.35 + 0.48 = 1.83", "1.35 − 0.52 = 0.83"], correct: [0],
+      explain: "Shaded: 100 + 35 = 135 squares = 1.35. Crossed out: 48 squares = 0.48. 135 − 48 = 87 squares, so 1.35 − 0.48 = 0.87.",
+      slips: [null, "Check the regrouping: 135 − 48 = 87, not 93.", "The crossed squares are taken away, so subtract.", "Only 48 squares are crossed. 52 is the number of unmarked squares in the first grid."] },
+    { lesson: "L810", diff: "Hard", skill: "Subtracting with regrouping and spotting errors",
+      text: "Which subtraction sentence is correct?",
+      options: ["5.3 − 2.48 = 3.18", "9.07 − 4.9 = 5.17", "20 − 8.475 = 11.525", "12.6 − 0.75 = 12.85"], correct: [2],
+      explain: "20.000 − 8.475 = 11.525. The others are wrong: 5.3 − 2.48 = 2.82, 9.07 − 4.9 = 4.17, 12.6 − 0.75 = 11.85.",
+      slips: ["5.30 − 2.48 = 2.82, not 3.18.", "9.07 − 4.90 = 4.17, not 5.17.", null, "12.60 − 0.75 = 11.85, not 12.85."] },
+    { lesson: "L11", diff: "Hard", skill: "Multi-step money problem with unit conversion",
+      text: "Karim had 200 L.E. He bought a bag for 85.75 L.E. and a book for 4,250 piasters (100 piasters = 1 L.E.). How much money does Karim have left?",
+      options: ["110.00 L.E.", "114.25 L.E.", "157.50 L.E.", "71.75 L.E."], correct: [3],
+      explain: "4,250 piasters = 42.50 L.E. Spent: 85.75 + 42.50 = 128.25 L.E. Left: 200 − 128.25 = 71.75 L.E.",
+      slips: ["That treats 4,250 piasters as 4.25 L.E. Divide by 100: it is 42.50 L.E.", "That only takes away the bag. The book was left out.", "That only takes away the book. The bag was left out.", null] },
+    { lesson: "L11", diff: "Hard", skill: "Multi-step distance problem with a hidden question",
+      text: "Ahmed ran 2.35 km on Saturday. On Sunday he ran 0.8 km more than on Saturday. On Monday he ran 1.45 km less than on Sunday. How many kilometres did he run in all three days?",
+      options: ["6.4 km", "7.2 km", "4.85 km", "10.1 km"], correct: [1],
+      explain: "Sunday: 2.35 + 0.8 = 3.15 km. Monday: 3.15 − 1.45 = 1.70 km. Total: 2.35 + 3.15 + 1.70 = 7.20 km.",
+      slips: ["Monday is 1.45 less than SUNDAY (3.15), not than Saturday.", null, "That leaves out Saturday's run.", "On Monday he ran LESS than Sunday, so subtract 1.45."] }
+  ];
+  Q.forEach(function (q, i) { q.id = i + 1; q.type = q.type || "single"; });
+  window.EXAM = { questions: Q, lessons: LESSONS };
+
+  /* ---------- helpers ---------- */
+  var LETTERS = ["A", "B", "C", "D"];
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function fmt(s) {
+    return esc(s)
+      .replace(/(\d+)\/(\d+)/g, '<span class="frac"><span>$1</span><span>$2</span></span>')
+      .replace(/☐/g, '<span class="blank" aria-label="missing"></span>')
+      .replace(/\n/g, "<br>");
+  }
+  function plain(s) { return String(s).replace(/\n/g, " ").replace(/☐/g, "[ ]"); }
+  function el(id) { return document.getElementById(id); }
+  function sameSet(a, b) { if (a.length !== b.length) return false; var s = a.slice().sort(), t = b.slice().sort(); for (var i = 0; i < s.length; i++) if (s[i] !== t[i]) return false; return true; }
+  function optLabel(q, idxs) { return idxs.length ? idxs.slice().sort().map(function (i) { return LETTERS[i] + ". " + plain(q.options[i]); }).join("  &  ") : "No answer"; }
+
+  var KEY = "g5u1_decimals_exam_v1";
+  var state = { answers: {}, name: "", submitted: false };
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function load() { try { var r = localStorage.getItem(KEY); if (r) { var o = JSON.parse(r); if (o && o.answers) state = { answers: o.answers, name: o.name || "", submitted: !!o.submitted }; } } catch (e) {} }
+
+  /* ---------- visual: hundredths grids ---------- */
+  function gridSVG(g) {
+    var c = 14, n = 10, W = c * n, s = '<svg viewBox="-1 -1 ' + (W + 2) + ' ' + (W + 2) + '" width="150" height="150" aria-hidden="true">';
+    for (var i = 0; i < 100; i++) {
+      var col = Math.floor(i / 10), row = i % 10, x = col * c, y = row * c;
+      s += '<rect x="' + x + '" y="' + y + '" width="' + c + '" height="' + c + '" fill="' + (i < g.shaded ? "var(--grid-on)" : "var(--grid-off)") + '" stroke="var(--grid-edge)" stroke-width="0.8"/>';
+      if (i < g.crossed) s += '<path d="M' + (x + 3) + ' ' + (y + 3) + 'L' + (x + c - 3) + ' ' + (y + c - 3) + 'M' + (x + c - 3) + ' ' + (y + 3) + 'L' + (x + 3) + ' ' + (y + c - 3) + '" stroke="var(--grid-x)" stroke-width="1.6" stroke-linecap="round"/>';
+    }
+    return s + "</svg>";
+  }
+  function visualHTML(v) {
+    if (!v) return "";
+    var h = '<div class="visual" role="img" aria-label="' + esc(v.alt) + '"><div class="grids">';
+    v.grids.forEach(function (g, i) { h += "<figure>" + gridSVG(g) + "<figcaption>Grid " + (i + 1) + "</figcaption></figure>"; });
+    return h + '</div><div class="legend">' + esc(v.legend) + "</div></div>";
+  }
+
+  /* ---------- render exam ---------- */
+  function renderQuestions() {
+    var html = "";
+    Q.forEach(function (q) {
+      var multi = q.type === "multi", sel = state.answers[q.id] || [];
+      html += '<article class="q" id="q' + q.id + '" aria-labelledby="qt' + q.id + '">';
+      html += '<div class="q-head"><span class="qnum">' + q.id + '</span><span class="badge ' + q.diff + '">' + q.diff + '</span><span class="lessontag">' + LESSONS[q.lesson].name + "</span></div>";
+      html += '<p class="qtext" id="qt' + q.id + '">' + fmt(q.text) + "</p>";
+      if (q.hint) html += '<p class="hint">' + esc(q.hint) + "</p>";
+      html += visualHTML(q.visual);
+      html += '<div class="opts" role="' + (multi ? "group" : "radiogroup") + '" aria-labelledby="qt' + q.id + '">';
+      q.options.forEach(function (o, i) {
+        html += '<label class="opt' + (multi ? " multi" : "") + '"><input type="' + (multi ? "checkbox" : "radio") + '" name="q' + q.id + '" value="' + i + '"' + (sel.indexOf(i) > -1 ? " checked" : "") + '><span class="mark">' + LETTERS[i] + '</span><span class="otext">' + fmt(o) + "</span></label>";
+      });
+      html += "</div></article>";
+    });
+    el("questions").innerHTML = html;
+  }
+  function answeredCount() { return Q.filter(function (q) { return (state.answers[q.id] || []).length > 0; }).length; }
+  function updateProgress() {
+    var n = answeredCount(), p = Math.round(n / Q.length * 100);
+    el("progText").textContent = n + " of " + Q.length + " answered";
+    el("progPct").textContent = p + "%";
+    el("progBar").style.width = p + "%";
+    var chips = "";
+    Q.forEach(function (q) { chips += '<button type="button" class="chip' + ((state.answers[q.id] || []).length ? " done" : "") + '" data-q="' + q.id + '" aria-label="Question ' + q.id + ((state.answers[q.id] || []).length ? ", answered" : ", not answered") + '">' + q.id + "</button>"; });
+    el("chips").innerHTML = chips;
+  }
+  function jump(id) { var t = el("q" + id); if (t) { t.scrollIntoView({ behavior: "smooth", block: "start" }); var f = t.querySelector("input"); if (f) f.focus({ preventScroll: true }); } }
+
+  /* ---------- grading ---------- */
+  function grade() {
+    var res = Q.map(function (q) {
+      var given = (state.answers[q.id] || []).slice().map(Number);
+      return { q: q, given: given, ok: given.length > 0 && sameSet(given, q.correct) };
+    });
+    return res;
+  }
+
+  /* ---------- report ---------- */
+  function levelMessage(p) {
+    if (p >= 90) return "Excellent work. Unit 1 is very secure.";
+    if (p >= 75) return "Strong result. A little targeted revision will make it excellent.";
+    if (p >= 50) return "A fair start. Several skills need practice before the real exam.";
+    return "This exam was demanding. Focus on the revision plan below, one lesson at a time.";
+  }
+  function statusOf(p) { return p >= 75 ? "strong" : p >= 50 ? "mid" : "weak"; }
+  function statusLabel(s) { return s === "strong" ? "Secure" : s === "mid" ? "Developing" : "Needs revision"; }
+
+  function buildReport() {
+    var res = grade(), total = res.filter(function (r) { return r.ok; }).length, pct = Math.round(total / Q.length * 1000) / 10;
+    var name = state.name.trim();
+    var byDiff = { Medium: { c: 0, t: 0 }, Hard: { c: 0, t: 0 } };
+    var byLesson = {};
+    LESSON_ORDER.forEach(function (k) { byLesson[k] = { c: 0, t: 0, good: [], bad: [] }; });
+    res.forEach(function (r) {
+      byDiff[r.q.diff].t++; byLesson[r.q.lesson].t++;
+      if (r.ok) { byDiff[r.q.diff].c++; byLesson[r.q.lesson].c++; byLesson[r.q.lesson].good.push(r); }
+      else byLesson[r.q.lesson].bad.push(r);
+    });
+    var C = 2 * Math.PI * 52, dash = C * total / Q.length;
+    var ringColor = pct >= 75 ? "var(--good)" : pct >= 50 ? "var(--pencil)" : "var(--bad)";
+    var h = "";
+
+    h += '<section class="card scorecard"><div class="ring" role="img" aria-label="Score ' + total + ' out of 20"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--surface-2)" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="' + ringColor + '" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + dash.toFixed(1) + " " + C.toFixed(1) + '"/></svg><div class="t"><b>' + total + '</b><span>out of 20</span></div></div>';
+    h += '<div><div class="eyebrow">Parent report · Unit 1 Decimals</div><h2>' + (name ? esc(name) + " scored " : "Score: ") + total + "/20 · <span class=\"pct\">" + pct + "%</span></h2><p>" + levelMessage(pct) + "</p></div></section>";
+
+    h += '<section class="card"><h3>How the questions went</h3><div class="split">';
+    ["Medium", "Hard"].forEach(function (d) {
+      h += '<div class="mini"><span class="badge ' + d + '">' + d + '</span><div><b>' + byDiff[d].c + "</b> of " + byDiff[d].t + " correct</div></div>";
+    });
+    var unans = res.filter(function (r) { return !r.given.length; }).length;
+    h += '<div class="mini"><span class="badge" style="background:var(--surface);color:var(--muted)">Unanswered</span><div><b>' + unans + "</b> question" + (unans === 1 ? "" : "s") + "</div></div></div></section>";
+
+    h += '<section class="card"><h3>Progress by lesson</h3>';
+    LESSON_ORDER.forEach(function (k) {
+      var b = byLesson[k], p = Math.round(b.c / b.t * 100), s = statusOf(p), L = LESSONS[k];
+      h += '<div class="lrow"><div class="lname">' + L.name + ' <span class="status ' + s + '">' + statusLabel(s) + "</span><small>" + esc(L.title) + " · Concept " + L.concept + '</small></div><div class="lscore">' + b.c + " / " + b.t + '</div><div class="lbar"><i class="' + s + '" style="width:' + p + '%"></i></div></div>';
+    });
+    h += "</section>";
+
+    h += '<section class="card"><h3>Strengths</h3>';
+    var anyGood = false, g = '<ul class="list ok">';
+    LESSON_ORDER.forEach(function (k) {
+      byLesson[k].good.forEach(function (r) { anyGood = true; g += "<li><b>" + LESSONS[k].name + ":</b> " + esc(r.q.skill) + " <span class=\"note\">(Q" + r.q.id + ", " + r.q.diff + ")</span></li>"; });
+    });
+    h += anyGood ? g + "</ul>" : "<p>No question was fully correct this time. That is a useful starting point: begin with the first revision tip below.</p>";
+    h += "</section>";
+
+    var weakLessons = LESSON_ORDER.filter(function (k) { return byLesson[k].bad.length; });
+    h += '<section class="card"><h3>Weak areas</h3>';
+    if (!weakLessons.length) h += "<p>Every question was correct. No weak areas found.</p>";
+    weakLessons.forEach(function (k) {
+      byLesson[k].bad.forEach(function (r) {
+        var q = r.q, slip = r.given.length ? q.slips[r.given[0]] : null;
+        if (q.type === "multi" && r.given.length) slip = q.slips[r.given.filter(function (i) { return q.correct.indexOf(i) < 0; })[0]] || "One of the two parts was missing or wrong. Add each piece back to check it.";
+        h += '<div class="weakitem"><div class="topic">' + esc(q.skill) + '</div><div class="meta">' + LESSONS[k].name + " · Question " + q.id + " · " + q.diff + '</div>';
+        h += '<div class="ans"><span class="bad">Chosen: ' + (r.given.length ? esc(optLabel(q, r.given)) : "Not answered") + '</span><span class="good">Correct: ' + esc(optLabel(q, q.correct)) + "</span></div>";
+        if (slip) h += '<div class="slip"><b>Likely slip:</b> ' + esc(slip) + "</div>";
+        h += '<div class="work"><b>Worked answer:</b> ' + esc(q.explain) + "</div></div>";
+      });
+    });
+    h += "</section>";
+
+    h += '<section class="card"><h3>Revision recommendations</h3>';
+    if (!weakLessons.length) h += "<p>Keep skills fresh with 10 minutes of mixed decimal practice twice a week.</p>";
+    weakLessons.slice().sort(function (a, b) { return byLesson[a].c / byLesson[a].t - byLesson[b].c / byLesson[b].t; }).forEach(function (k, idx) {
+      var L = LESSONS[k];
+      h += '<div class="rec"><h4>' + (idx === 0 ? "Start here: " : "") + L.name + " · " + esc(L.title) + "</h4><ul>";
+      L.advice.forEach(function (a) { h += "<li>" + esc(a) + "</li>"; });
+      h += '</ul><div class="example">Example: ' + fmt(L.example) + "</div>";
+      h += '<p class="note" style="margin:8px 0 0">Practice idea: redo the exercise questions in the school book for this lesson, then ask your child to explain each answer aloud.</p></div>';
+    });
+    h += "</section>";
+
+    h += '<section class="card"><details class="review"><summary>Question-by-question review</summary>';
+    res.forEach(function (r) {
+      h += '<div class="rv"><span class="n ' + (r.ok ? "c" : "w") + '">' + (r.ok ? "✓" : "✗") + "</span><div><p>" + fmt(r.q.text) + '</p><p class="sub">' + LESSONS[r.q.lesson].name + " · " + r.q.diff + " · Your answer: " + esc(optLabel(r.q, r.given)) + (r.ok ? "" : " · Correct: " + esc(optLabel(r.q, r.q.correct))) + "</p></div></div>";
+    });
+    h += "</details></section>";
+
+    h += '<section class="card"><div class="btnrow"><button class="btn" id="copyBtn" type="button">Copy report text</button><button class="btn ghost" id="retakeBtn" type="button">Start a new attempt</button></div><div id="copySlot"></div></section>';
+    h += '<p class="note foot">Questions are original and follow the patterns of Unit 1 exercises that the school book marks as appearing in governorate exams (Cairo, Giza, Alexandria, Menofia, Souhag and others). Scoring: 1 point per question, all-or-nothing.</p>';
+
+    el("reportView").innerHTML = h;
+    el("reportView")._text = reportText(name, total, pct, res, byLesson, byDiff);
+  }
+
+  function reportText(name, total, pct, res, byLesson, byDiff) {
+    var t = "UNIT 1 DECIMALS EXAM - PARENT REPORT\n" + (name ? "Student: " + name + "\n" : "") + "Score: " + total + "/20 (" + pct + "%)\n";
+    t += "Medium: " + byDiff.Medium.c + "/" + byDiff.Medium.t + " | Hard: " + byDiff.Hard.c + "/" + byDiff.Hard.t + "\n\nBY LESSON\n";
+    LESSON_ORDER.forEach(function (k) { t += "- " + LESSONS[k].name + " (" + LESSONS[k].title + "): " + byLesson[k].c + "/" + byLesson[k].t + "\n"; });
+    t += "\nSTRENGTHS\n";
+    var gs = res.filter(function (r) { return r.ok; });
+    t += gs.length ? gs.map(function (r) { return "- " + r.q.skill + " (Q" + r.q.id + ")"; }).join("\n") : "- None yet";
+    t += "\n\nWEAK AREAS\n";
+    var bs = res.filter(function (r) { return !r.ok; });
+    t += bs.length ? bs.map(function (r) { return "- Q" + r.q.id + " " + r.q.skill + " [" + LESSONS[r.q.lesson].name + "]: " + r.q.explain; }).join("\n") : "- None";
+    t += "\n\nREVISION\n";
+    var any = false;
+    LESSON_ORDER.forEach(function (k) { if (byLesson[k].bad.length) { any = true; t += "- " + LESSONS[k].name + ": " + LESSONS[k].advice[0] + " Example: " + LESSONS[k].example + "\n"; } });
+    if (!any) t += "- Keep practising mixed decimal questions.\n";
+    return t;
+  }
+
+  /* ---------- flow ---------- */
+  function showReport() {
+    buildReport();
+    el("examView").hidden = true; el("reportView").hidden = false;
+    window.scrollTo(0, 0);
+  }
+  function doSubmit() { state.submitted = true; save(); showReport(); }
+  function trySubmit() {
+    var missing = Q.filter(function (q) { return !(state.answers[q.id] || []).length; });
+    var slot = el("warnSlot");
+    if (!missing.length) { doSubmit(); return; }
+    slot.innerHTML = '<div class="warn" role="alert"><div><b>' + missing.length + " question" + (missing.length === 1 ? " is" : "s are") + " not answered:</b> " + missing.map(function (q) { return q.id; }).join(", ") + '. Blank answers score 0.</div><div class="btnrow"><button class="btn ghost" id="backBtn" type="button">Go back and answer</button><button class="btn" id="forceBtn" type="button">Submit anyway</button></div></div>';
+    el("backBtn").onclick = function () { slot.innerHTML = ""; jump(missing[0].id); };
+    el("forceBtn").onclick = doSubmit;
+  }
+  function reset() {
+    state = { answers: {}, name: "", submitted: false }; save();
+    el("studentName").value = "";
+    el("warnSlot").innerHTML = "";
+    renderQuestions(); updateProgress();
+    el("reportView").hidden = true; el("examView").hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  document.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.matches && t.matches('#questions input')) {
+      var id = Number(t.name.slice(1)), q = Q[id - 1], v = Number(t.value);
+      if (q.type === "multi") {
+        var cur = (state.answers[id] || []).slice(), i = cur.indexOf(v);
+        if (t.checked && i < 0) cur.push(v); if (!t.checked && i > -1) cur.splice(i, 1);
+        state.answers[id] = cur;
+      } else state.answers[id] = [v];
+      save(); updateProgress(); el("warnSlot").innerHTML = "";
+    }
+  });
+  document.addEventListener("input", function (e) { if (e.target.id === "studentName") { state.name = e.target.value; save(); } });
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("button") : null; if (!t) return;
+    if (t.classList.contains("chip")) jump(t.getAttribute("data-q"));
+    else if (t.id === "submitBtn") trySubmit();
+    else if (t.id === "retakeBtn") reset();
+    else if (t.id === "copyBtn") {
+      var txt = el("reportView")._text, slot = el("copySlot");
+      function fallback() { slot.innerHTML = '<p class="note">Copy is blocked here. Select the text below and copy it.</p><textarea class="copybox" id="copyBox" readonly></textarea>'; var b = el("copyBox"); b.value = txt; b.focus(); b.select(); }
+      try { navigator.clipboard.writeText(txt).then(function () { slot.innerHTML = '<p class="note">Report text copied.</p>'; }, fallback); } catch (err) { fallback(); }
+    }
+  });
+
+  load();
+  el("studentName").value = state.name || "";
+  renderQuestions(); updateProgress();
+  if (state.submitted) showReport();
+})();
+</script>
+
+</body></html>
