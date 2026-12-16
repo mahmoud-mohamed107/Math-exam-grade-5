@@ -1,0 +1,624 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Unit 1 Governorate Exam</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: one calm column like an exam booklet. Sticky progress bar, question cards, then a parent report view. */
+:root {
+  --bg: #eef3fa;
+  --grid-line: #dbe5f3;
+  --surface: #ffffff;
+  --surface-2: #f4f7fc;
+  --ink: #14213d;
+  --muted: #566783;
+  --line: #d3deee;
+  --accent: #1d4ed8;
+  --accent-ink: #ffffff;
+  --accent-soft: #e0e9ff;
+  --pencil: #f2b705;
+  --medium: #0b7a75;
+  --medium-soft: #d9f2f0;
+  --hard: #c2410c;
+  --hard-soft: #ffe8da;
+  --good: #14794a;
+  --good-soft: #dcf5e8;
+  --bad: #bf2f2f;
+  --bad-soft: #fde4e2;
+  --warn-soft: #fff4cc;
+  --grid-on: #8fb2ff;
+  --grid-off: #ffffff;
+  --grid-edge: #9fb2d3;
+  --grid-x: #bf2f2f;
+  --font-head: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1526; --grid-line: #17223a; --surface: #162038; --surface-2: #1c2846;
+    --ink: #e9efff; --muted: #a2b2d1; --line: #2c3c60;
+    --accent: #7aa5ff; --accent-ink: #0b1226; --accent-soft: #22335f;
+    --pencil: #f5c33b;
+    --medium: #4fd1c7; --medium-soft: #12383a; --hard: #ff9a6b; --hard-soft: #43251a;
+    --good: #5fdc9a; --good-soft: #14382a; --bad: #ff8f8f; --bad-soft: #432024; --warn-soft: #3d3413;
+    --grid-on: #4e78d6; --grid-off: #101a31; --grid-edge: #3b4f7a; --grid-x: #ff8f8f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1526; --grid-line: #17223a; --surface: #162038; --surface-2: #1c2846;
+  --ink: #e9efff; --muted: #a2b2d1; --line: #2c3c60;
+  --accent: #7aa5ff; --accent-ink: #0b1226; --accent-soft: #22335f;
+  --pencil: #f5c33b;
+  --medium: #4fd1c7; --medium-soft: #12383a; --hard: #ff9a6b; --hard-soft: #43251a;
+  --good: #5fdc9a; --good-soft: #14382a; --bad: #ff8f8f; --bad-soft: #432024; --warn-soft: #3d3413;
+  --grid-on: #4e78d6; --grid-off: #101a31; --grid-edge: #3b4f7a; --grid-x: #ff8f8f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--surface); z-index: 20; }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 20px 56px; }
+h1, h2, h3 { font-family: var(--font-head); line-height: 1.2; text-wrap: balance; margin: 0; }
+button { font-family: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* header */
+.masthead { padding: 8px 4px 18px; }
+.eyebrow { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.masthead h1 { font-size: clamp(30px, 7vw, 42px); margin-top: 4px; }
+.masthead p { color: var(--muted); margin: 6px 0 0; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 700; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.intro { display: grid; gap: 14px; margin-bottom: 18px; }
+.intro ul { margin: 0; padding-left: 20px; color: var(--muted); }
+.intro li { margin: 3px 0; }
+.namefield { display: grid; gap: 4px; }
+.namefield label { font-weight: 800; font-size: 14px; }
+.namefield input { font: inherit; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--surface-2); color: var(--ink); max-width: 360px; }
+
+/* sticky progress */
+.progress { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 15; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin-bottom: 16px; display: grid; gap: 6px; box-shadow: 0 2px 0 var(--line); }
+.progress-row { display: flex; justify-content: space-between; font-weight: 800; font-size: 14px; }
+.bar { height: 10px; background: var(--accent-soft); border-radius: 99px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--accent); border-radius: 99px; transition: width .25s; }
+
+/* questions */
+.q { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 16px; scroll-margin-top: 90px; }
+.q-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.qnum { font-family: var(--font-head); font-weight: 700; font-size: 20px; background: var(--pencil); color: #2b2100; border-radius: 10px; min-width: 42px; height: 38px; display: grid; place-items: center; padding: 0 10px; }
+.badge { font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 3px 10px; border-radius: 99px; }
+.badge.Medium { background: var(--medium-soft); color: var(--medium); }
+.badge.Hard { background: var(--hard-soft); color: var(--hard); }
+.lessontag { font-size: 13px; color: var(--muted); font-weight: 700; margin-left: auto; }
+.qtext { font-size: 18px; font-weight: 700; margin: 0 0 12px; overflow-wrap: anywhere; }
+.hint { font-size: 14px; font-weight: 800; color: var(--accent); margin: -4px 0 10px; }
+.opts { display: grid; gap: 8px; }
+.opt { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; cursor: pointer; background: var(--surface-2); min-width: 0; transition: border-color .12s, background .12s; }
+.opt:hover { border-color: var(--accent); }
+.opt input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.opt .mark { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); display: grid; place-items: center; font-family: var(--font-head); font-weight: 700; font-size: 16px; }
+.opt.multi .mark { border-radius: 9px; }
+.opt .otext { min-width: 0; overflow-wrap: anywhere; font-weight: 600; font-size: 17px; }
+.opt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.opt:has(input:checked) .mark { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.opt:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; font-size: .85em; margin: 0 2px; }
+.frac > span:first-child { border-bottom: 2px solid currentColor; padding: 0 3px 1px; }
+.blank { display: inline-block; width: 1.5em; height: 1.2em; border: 2px solid currentColor; border-radius: 4px; vertical-align: -0.2em; margin: 0 2px; }
+.visual { margin: 4px 0 14px; padding: 12px; background: var(--surface-2); border: 1px dashed var(--grid-edge); border-radius: 12px; }
+.visual svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.grids { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; }
+.grids figure { margin: 0; text-align: center; font-size: 13px; color: var(--muted); font-weight: 700; }
+.legend { text-align: center; font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+/* submit */
+.submitbox { display: grid; gap: 14px; }
+.chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; }
+.chip { height: 38px; border-radius: 9px; border: 2px solid var(--line); background: var(--surface-2); color: var(--muted); font-weight: 800; cursor: pointer; }
+.chip.done { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn { font-weight: 800; font-size: 17px; border-radius: 12px; border: 2px solid var(--accent); background: var(--accent); color: var(--accent-ink); padding: 12px 22px; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:hover { filter: brightness(1.06); }
+.btnrow { display: flex; flex-wrap: wrap; gap: 10px; }
+.warn { background: var(--warn-soft); border: 2px solid var(--pencil); border-radius: 12px; padding: 14px; display: grid; gap: 10px; }
+
+/* report */
+.report > section { margin-bottom: 16px; }
+.scorecard { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; }
+.ring { width: 132px; height: 132px; position: relative; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .t { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-family: var(--font-head); }
+.ring .t b { font-size: 34px; line-height: 1; }
+.ring .t span { font-size: 14px; color: var(--muted); }
+.scorecard h2 { font-size: 24px; }
+.scorecard p { margin: 6px 0 0; color: var(--muted); }
+.pct { font-family: var(--font-head); font-weight: 700; color: var(--accent); }
+.report h3 { font-size: 21px; margin-bottom: 12px; }
+.split { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.mini { background: var(--surface-2); border-radius: 12px; padding: 12px 14px; }
+.mini b { font-family: var(--font-head); font-size: 24px; }
+.lrow { display: grid; grid-template-columns: minmax(0, 1fr) 90px; gap: 6px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.lrow:first-of-type { border-top: 0; }
+.lname { font-weight: 700; min-width: 0; }
+.lname small { display: block; color: var(--muted); font-weight: 600; }
+.lscore { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+.lbar { grid-column: 1 / -1; height: 10px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.lbar i { display: block; height: 100%; border-radius: 99px; }
+.lbar i.strong { background: var(--good); } .lbar i.mid { background: var(--pencil); } .lbar i.weak { background: var(--bad); }
+.status { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; padding: 2px 8px; border-radius: 99px; margin-left: 6px; }
+.status.strong { background: var(--good-soft); color: var(--good); }
+.status.mid { background: var(--warn-soft); color: var(--ink); }
+.status.weak { background: var(--bad-soft); color: var(--bad); }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.list li { padding-left: 28px; position: relative; }
+.list.ok li::before { content: "✓"; position: absolute; left: 0; color: var(--good); font-weight: 800; }
+.list.no li::before { content: "✗"; position: absolute; left: 0; color: var(--bad); font-weight: 800; }
+.weakitem { border: 1px solid var(--line); border-left: 6px solid var(--bad); border-radius: 12px; padding: 12px 14px; background: var(--surface-2); display: grid; gap: 6px; margin-bottom: 10px; }
+.weakitem .topic { font-weight: 800; }
+.weakitem .meta { font-size: 14px; color: var(--muted); font-weight: 700; }
+.ans { display: flex; flex-wrap: wrap; gap: 6px 14px; font-weight: 700; }
+.ans .bad { color: var(--bad); } .ans .good { color: var(--good); }
+.slip { background: var(--warn-soft); border-radius: 10px; padding: 8px 10px; font-size: 15px; }
+.work { font-size: 15px; color: var(--muted); }
+.rec { border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 10px; background: var(--surface-2); }
+.rec h4 { margin: 0 0 6px; font-family: var(--font-head); font-size: 18px; }
+.rec ul { margin: 6px 0; padding-left: 20px; }
+.example { background: var(--accent-soft); border-radius: 10px; padding: 8px 12px; font-weight: 700; margin-top: 8px; font-size: 16px; }
+details.review > summary { cursor: pointer; font-family: var(--font-head); font-size: 21px; font-weight: 600; }
+.rv { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.rv .n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+.rv .n.c { background: var(--good-soft); color: var(--good); } .rv .n.w { background: var(--bad-soft); color: var(--bad); }
+.rv p { margin: 0; overflow-wrap: anywhere; }
+.rv .sub { font-size: 14px; color: var(--muted); }
+.keycard { display: grid; gap: 12px; margin-top: 16px; }
+.source { display: inline-block; margin: 0 0 8px; padding: 3px 10px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 800; }
+.sol { border-top: 1px solid var(--line); padding: 16px 0; }
+.sol:first-of-type { border-top: 0; }
+.steps { margin: 8px 0 0; padding-left: 22px; display: grid; gap: 4px; }
+.steps li { overflow-wrap: anywhere; }
+.work .steps { margin-top: 4px; }
+textarea.copybox { width: 100%; min-height: 160px; font: 14px/1.4 ui-monospace, Menlo, monospace; background: var(--surface-2); color: var(--ink); border: 2px solid var(--line); border-radius: 10px; padding: 10px; }
+.note { font-size: 14px; color: var(--muted); }
+.foot { margin-top: 26px; }
+@media (max-width: 520px) {
+  body { font-size: 16px; }
+  .scorecard { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .lessontag { margin-left: 0; width: 100%; }
+  .q { padding: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="eyebrow">Grade 5 Mathematics · Theme One</div>
+    <h1>Unit 1 Governorate Exam</h1>
+    <p>Decimal Place Value and Computation: Concept 1 (Lessons 1–5) and Concept 2 (Lessons 6–11)</p>
+    <div class="facts">
+      <span class="fact">10 questions</span>
+      <span class="fact">3 Medium · 7 Hard</span>
+      <span class="fact">1 point each</span>
+      <span class="fact">All from governorate exams</span>
+    </div>
+  </header>
+
+  <main id="examView">
+    <section class="card intro" aria-label="Instructions">
+      <ul>
+        <li>Choose <b>one</b> answer for each question.</li>
+        <li>Work on paper first, without a calculator. You can change an answer until you submit.</li>
+        <li>A question left blank scores 0. When you finish, a report for your parent appears.</li>
+      </ul>
+      <div class="namefield">
+        <label for="studentName">Student name (optional, shown on the report)</label>
+        <input id="studentName" type="text" autocomplete="off" maxlength="40" placeholder="Type your name">
+      </div>
+    </section>
+
+    <div class="progress" aria-live="polite">
+      <div class="progress-row"><span id="progText">0 of 10 answered</span><span id="progPct">0%</span></div>
+      <div class="bar"><i id="progBar" style="width:0%"></i></div>
+    </div>
+
+    <div id="questions"></div>
+
+    <section class="card submitbox" aria-label="Submit">
+      <h3>Ready to hand in?</h3>
+      <div class="chips" id="chips" aria-label="Question tracker"></div>
+      <p class="note" style="margin:0">Filled squares are answered. Tap a number to jump to that question.</p>
+      <div id="warnSlot"></div>
+      <div class="btnrow"><button class="btn" id="submitBtn" type="button">Submit exam</button></div>
+    </section>
+
+    <section class="card keycard" aria-label="Answer key">
+      <h3>Answer key for parents and teachers</h3>
+      <p class="note" style="margin:0">Shows all correct answers with step-by-step solutions. Students should hand in the exam first.</p>
+      <div class="btnrow"><button class="btn ghost" id="keyBtn" type="button" aria-expanded="false">Show answer key</button></div>
+      <div id="keyView" hidden></div>
+    </section>
+  </main>
+
+  <main id="reportView" class="report" hidden></main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Lessons (Unit 1 only) ---------- */
+  var LESSONS = {
+    L1:  { name: "Lesson 1", title: "Decimals to the Thousandths Place", concept: 1,
+      advice: [
+        "Write the number in a place-value chart (ones · tenths · hundredths · thousandths) and read each digit's place aloud.",
+        "Practise three numbers a day: name the place and the value of every digit.",
+        "Remember that zeros on the right do not change a decimal: 3.05 = 3.050."
+      ],
+      example: "In 6,354.792 the 9 is in the hundredths place, so its value is 0.09. And 3,050 thousandths = 3.05." },
+    L23: { name: "Lessons 2 & 3", title: "Place Value Shuffle · Composing and Decomposing", concept: 1,
+      advice: [
+        "Multiplying by 10, 100, 1,000 moves every digit left 1, 2, 3 places. Dividing moves them right. The digits move, not the point.",
+        "To compose, put each part under its own column of a place-value chart, then read the number across.",
+        "To decompose, check each piece by adding it back. Several different splits can be right."
+      ],
+      example: "6.2 ÷ 100 = 0.062 (the 6 moves from 6 to 0.06). And 40 + 7 + 0.5 + 0.03 + 0.006 = 47.536." },
+    L4:  { name: "Lesson 4", title: "Comparing Decimals", concept: 1,
+      advice: [
+        "Line up the decimal points and add zeros so every number has the same number of decimal places.",
+        "Compare digit by digit from the left. The first place where they differ decides.",
+        "Turn words and fractions into standard form before comparing."
+      ],
+      example: "0.3, 3 tenths 5 thousandths, 31/100, 0.35 become 0.300, 0.305, 0.310, 0.350. Least to greatest is easy to read." },
+    L5:  { name: "Lesson 5", title: "Rounding Decimals", concept: 1,
+      advice: [
+        "Underline the place you are rounding to, then circle the digit to its right. 5 or more rounds up, less than 5 stays.",
+        "Watch for 9s. Rounding up a 9 carries to the next place (29.996 → 30.00).",
+        "Rounding to the tenth leaves 1 decimal digit, to the hundredth 2, to the thousandth 3."
+      ],
+      example: "5.296 ≈ 5.30 (hundredth). The thousandths digit 6 is 5 or more, so 5.29 becomes 5.30." },
+    L67: { name: "Lessons 6 & 7", title: "Estimating Decimal Sums · Modeling Addition", concept: 2,
+      advice: [
+        "Estimate first. Round, use front-end digits, or use the benchmarks 0, 0.5 and 1.",
+        "Rounding to a smaller place gives a closer estimate than front-end.",
+        "To add exactly, line up the decimal points, fill gaps with zeros, and add from the right."
+      ],
+      example: "4.62 + 3.48: rounding gives 5 + 3 = 8 (close to 8.10). Front-end gives 4 + 3 = 7 (farther away)." },
+    L810:{ name: "Lessons 8 to 10", title: "Modeling, Estimating and Subtracting Decimals", concept: 2,
+      advice: [
+        "Line up the points and write zeros so both numbers have the same decimal places, then regroup from the right.",
+        "Check every subtraction with addition: difference + smaller number = bigger number.",
+        "Change both amounts to the same unit first (tenths, hundredths and thousandths are different units)."
+      ],
+      example: "20 − 8.475 = 11.525 because 20.000 − 8.475 works, and 11.525 + 8.475 = 20." },
+    L11: { name: "Lesson 11", title: "Decimal Story Problems", concept: 2,
+      advice: [
+        "Use four steps: Read, Plan, Solve, Check. Underline the question and circle the units.",
+        "Look for the hidden question. Some stories need a first answer before the final one.",
+        "Convert units before calculating (100 piasters = 1 L.E.). Then estimate to check the answer makes sense."
+      ],
+      example: "Pay 85.75 L.E. + 4,250 piasters (42.50 L.E.) = 128.25 L.E. from 200 L.E. leaves 71.75 L.E." }
+  };
+  var LESSON_ORDER = ["L1", "L23", "L4", "L5", "L67", "L810", "L11"];
+
+  /* ---------- Questions ---------- */
+  var Q = [
+    { lesson: "L1", diff: "Medium", source: "El Menia – Samalut 24", skill: "Standard form from word form (thousandths)",
+      text: "\"Twenty-seven and sixty-six thousandths\" in standard form is ______",
+      options: ["27.66", "66.27", "27.066", "270.66"], correct: [2],
+      steps: ["The whole part is twenty-seven: 27.", "\"Sixty-six thousandths\" means 66 thousandths = 0.066. Thousandths need 3 decimal places, so the tenths digit is 0.", "27 + 0.066 = 27.066.", "27.66 would be \"sixty-six hundredths\", which is a different number."],
+      slips: ["27.66 reads \"twenty-seven and sixty-six hundredths\". Thousandths need three decimal places: 0.066.", "The whole number comes first (27), then the decimal part.", null, "270.66 moves the whole part. The number is just over 27."] },
+    { lesson: "L23", diff: "Hard", source: "Cairo – El Sherouk 23", added: true, skill: "Standard form from expanded form with the parts out of order",
+      text: "0.003 + 0.2 + 0.01 + 91,000 = ______",
+      options: ["91,000.321", "91,213", "910,000.213", "91,000.213"], correct: [3],
+      steps: ["Put each part in its own place, whatever order it is written in.", "91,000 is the whole part. 0.2 = 2 tenths, 0.01 = 1 hundredth, 0.003 = 3 thousandths.", "The decimal part is 0.2 + 0.01 + 0.003 = 0.213.", "91,000 + 0.213 = 91,000.213."],
+      slips: ["The digits were copied in the order written (3, 2, 1). In place order they are 2 tenths, 1 hundredth, 3 thousandths: .213.", "91,213 leaves out the decimal point. 0.2 + 0.01 + 0.003 is less than 1.", "91,000 is ninety-one thousand, not nine hundred ten thousand.", null] },
+    { lesson: "L23", diff: "Hard", source: "Giza – El Haram 24", skill: "Writing a decimal in expanded form",
+      text: "The number fifteen and fifteen hundredths in expanded form is ______",
+      options: ["10 + 5 + 0.1 + 0.005", "10 + 5 + 0.05 + 0.001", "10 + 5 + 0.1 + 0.05", "10 + 5 + 0.01 + 0.005"], correct: [2],
+      steps: ["Fifteen = 10 + 5.", "Fifteen hundredths = 0.15 = 1 tenth + 5 hundredths = 0.1 + 0.05.", "So the number is 15.15 = 10 + 5 + 0.1 + 0.05.", "The last choice (10 + 5 + 0.01 + 0.005) is 15.015, which is \"fifteen and fifteen thousandths\"."],
+      slips: ["10 + 5 + 0.1 + 0.005 = 15.105, not 15.15.", "10 + 5 + 0.05 + 0.001 = 15.051, not 15.15.", null, "10 + 5 + 0.01 + 0.005 = 15.015. That is fifteen thousandths, not fifteen hundredths."] },
+    { lesson: "L4", diff: "Hard", source: "El Monofia – Shebin El Koum 24", added: true, skill: "Ordering decimals of different lengths",
+      text: "Arrange from least to greatest:\n0.004 , 0.071 , 0.7 , 0.11 , 0.05",
+      options: ["0.7 , 0.11 , 0.071 , 0.05 , 0.004", "0.004 , 0.071 , 0.05 , 0.11 , 0.7", "0.004 , 0.05 , 0.11 , 0.071 , 0.7", "0.004 , 0.05 , 0.071 , 0.11 , 0.7"], correct: [3],
+      steps: ["Write every number with 3 decimal places: 0.004, 0.071, 0.700, 0.110, 0.050.", "Compare tenths first: 0.700 has 7 tenths (greatest) and 0.110 has 1 tenth. The other three have 0 tenths.", "Compare hundredths of those three: 0.004 has 0, 0.050 has 5, 0.071 has 7.", "Least to greatest: 0.004 , 0.05 , 0.071 , 0.11 , 0.7."],
+      slips: ["That list goes from greatest to least, but the question asks least to greatest.", "0.05 = 0.050 is less than 0.071, so 0.05 comes before 0.071.", "0.11 = 0.110 is greater than 0.071, so 0.071 comes before 0.11.", null] },
+    { lesson: "L5", diff: "Medium", source: "El Monofia – Menof 24, Ashmoon 24, Sers El Laian 24", skill: "Rounding to one decimal place (a 5 rounds up)",
+      text: "42.15 ≈ ______ [to the nearest one decimal place]",
+      options: ["42.1", "42.2", "42.15", "42.05"], correct: [1],
+      steps: ["One decimal place means rounding to the nearest tenth.", "Underline the tenths digit (1) and circle the digit to its right (5).", "The circled digit is 5, which is 5 or more, so the underlined digit goes up by 1: 1 becomes 2.", "42.15 ≈ 42.2."],
+      slips: ["The digit after the tenths is 5, and 5 rounds UP, so 42.1 is too small.", null, "42.15 still has two decimal places. The answer must have only one.", "42.05 is below 42.15, so it cannot be the rounded value."] },
+    { lesson: "L5", diff: "Hard", source: "Alexandria – Agami 24", skill: "Rounding to the nearest thousandth",
+      text: "12.0189 ≈ ______ [round to the nearest thousandth]",
+      options: ["12.089", "12.018", "12.019", "10.000"], correct: [2],
+      steps: ["The digits after the point are 0 (tenths), 1 (hundredths), 8 (thousandths), 9.", "Underline the thousandths digit (8) and circle the digit to its right (9).", "9 is 5 or more, so 8 becomes 9, and the digits after it are dropped: 12.019.", "Check: the answer must have exactly 3 decimal places."],
+      slips: ["12.089 has the digits in the wrong places. The 0 is in the tenths place, then 1, then 8.", "12.018 forgets to round up. The next digit is 9, so 8 becomes 9.", null, "10.000 is far from 12.0189."] },
+    { lesson: "L67", diff: "Medium", source: "Cairo – Al Khalifa and Al Mokattam 23", skill: "Estimating a sum of decimals",
+      text: "The estimate of the sum of 35.762 + 63.014 is ______",
+      options: ["99", "80", "98.76", "110"], correct: [0],
+      steps: ["Estimate by rounding each number to the nearest whole number.", "35.762 ≈ 36 (the tenths digit 7 is 5 or more). 63.014 ≈ 63 (the tenths digit 0 is less than 5).", "36 + 63 = 99.", "Check: the exact sum is 98.776, so 99 is very close. 98.76 is not a rounded estimate, and 80 and 110 are far away."],
+      slips: [null, "80 is far too small. The sum is close to 100.", "98.76 is not a rounded estimate (and it is not the exact sum, which is 98.776).", "110 is far too large. The sum is close to 100."] },
+    { lesson: "L810", diff: "Hard", source: "Cairo – Al Khalifa and Al Mokattam 23", skill: "Subtracting across place-value units (hundredths − thousandths)",
+      text: "7 Hundredths − 7 Thousandths = ______ Thousandths",
+      options: ["7", "0", "63", "77"], correct: [2],
+      steps: ["Change both amounts to the same unit: thousandths.", "1 hundredth = 10 thousandths, so 7 hundredths = 70 thousandths.", "70 thousandths − 7 thousandths = 63 thousandths.", "Check with decimals: 0.07 − 0.007 = 0.063 ✓."],
+      slips: ["7 hundredths is 70 thousandths, not 7 thousandths. The units are different.", "0 would be the answer for 7 thousandths − 7 thousandths.", null, "77 comes from adding 70 + 7. The question asks you to subtract."] },
+    { lesson: "L810", diff: "Hard", source: "El Monofia – Quessna 24", skill: "Finding the missing number in a decimal subtraction",
+      text: "13.58 − ______ = 9.89",
+      options: ["3.69", "4.31", "38.85", "30.69"], correct: [0],
+      steps: ["Use the inverse operation. The missing number is the whole minus the part: ☐ = 13.58 − 9.89.", "Line up the decimal points and subtract from the right, regrouping when needed: 13.58 − 9.89 = 3.69.", "Check by adding: 3.69 + 9.89 = 13.58 ✓."],
+      slips: [null, "4.31 is a regrouping slip. Check: 4.31 + 9.89 = 14.20, not 13.58.", "The missing number must be less than 13.58, so 38.85 is far too large.", "The missing number must be less than 13.58, so 30.69 is far too large."] },
+    { lesson: "L11", diff: "Hard", source: "Ismailia – El Kasaseen 24", added: true, skill: "Decimal story problem: subtraction with thousandths",
+      text: "A road is 6.975 km long. If the train travelled 2.939 km of this road, what is the remaining distance of the road?",
+      options: ["9.914 km", "4.036 km", "4.046 km", "4.136 km"], correct: [1],
+      steps: ["Remaining distance = length of the road − distance travelled = 6.975 − 2.939.", "Both numbers have 3 decimal places, so line up the decimal points.", "Subtract from the right, regrouping when needed: 6.975 − 2.939 = 4.036 km.", "Check by adding: 4.036 + 2.939 = 6.975 ✓."],
+      slips: ["9.914 is 6.975 + 2.939. The question asks for what is LEFT, so subtract.", null, "4.046 is a regrouping slip. Check: 4.046 + 2.939 = 6.985, not 6.975.", "4.136 is a regrouping slip. Check: 4.136 + 2.939 = 7.075, not 6.975."] }
+  ];
+  Q.forEach(function (q) { q.explain = q.steps.join(" "); });
+  Q.forEach(function (q, i) { q.id = i + 1; q.type = q.type || "single"; });
+  window.EXAM = { questions: Q, lessons: LESSONS };
+
+  /* ---------- helpers ---------- */
+  var LETTERS = ["A", "B", "C", "D"];
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function fmt(s) {
+    return esc(s)
+      .replace(/(\d+)\/(\d+)/g, '<span class="frac"><span>$1</span><span>$2</span></span>')
+      .replace(/☐/g, '<span class="blank" aria-label="missing"></span>')
+      .replace(/\n/g, "<br>");
+  }
+  function plain(s) { return String(s).replace(/\n/g, " ").replace(/☐/g, "[ ]"); }
+  function el(id) { return document.getElementById(id); }
+  function sameSet(a, b) { if (a.length !== b.length) return false; var s = a.slice().sort(), t = b.slice().sort(); for (var i = 0; i < s.length; i++) if (s[i] !== t[i]) return false; return true; }
+  function optLabel(q, idxs) { return idxs.length ? idxs.slice().sort().map(function (i) { return LETTERS[i] + ". " + plain(q.options[i]); }).join("  &  ") : "No answer"; }
+
+  var KEY = "g5u1_governorate_v1";
+  var state = { answers: {}, name: "", submitted: false };
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function load() { try { var r = localStorage.getItem(KEY); if (r) { var o = JSON.parse(r); if (o && o.answers) state = { answers: o.answers, name: o.name || "", submitted: !!o.submitted }; } } catch (e) {} }
+
+  function sourceText(q) { return "Governorate exam: " + esc(q.source) + (q.added ? " · answer choices added for marking" : ""); }
+  function stepsHTML(q) { return '<ol class="steps">' + q.steps.map(function (t) { return "<li>" + fmt(t) + "</li>"; }).join("") + "</ol>"; }
+  function solutionsHTML(res) {
+    return Q.map(function (q, i) {
+      var r = res ? res[i] : null, mark = "";
+      if (r) mark = '<p class="ans"><span class="' + (r.ok ? "good" : "bad") + '">' + (r.ok ? "✓ Your answer was correct" : "✗ Your answer: " + (r.given.length ? esc(optLabel(q, r.given)) : "not answered")) + "</span></p>";
+      return '<div class="sol"><div class="q-head"><span class="qnum">' + q.id + '</span><span class="badge ' + q.diff + '">' + q.diff + '</span><span class="lessontag">' + LESSONS[q.lesson].name + " · " + esc(q.skill) + '</span></div><p class="source">' + sourceText(q) + '</p><p class="qtext">' + fmt(q.text) + '</p><p class="ans"><span class="good">Correct answer: ' + esc(optLabel(q, q.correct)) + "</span></p>" + mark + stepsHTML(q) + "</div>";
+    }).join("");
+  }
+
+  /* ---------- visual: hundredths grids ---------- */
+  function gridSVG(g) {
+    var c = 14, n = 10, W = c * n, s = '<svg viewBox="-1 -1 ' + (W + 2) + ' ' + (W + 2) + '" width="150" height="150" aria-hidden="true">';
+    for (var i = 0; i < 100; i++) {
+      var col = Math.floor(i / 10), row = i % 10, x = col * c, y = row * c;
+      s += '<rect x="' + x + '" y="' + y + '" width="' + c + '" height="' + c + '" fill="' + (i < g.shaded ? "var(--grid-on)" : "var(--grid-off)") + '" stroke="var(--grid-edge)" stroke-width="0.8"/>';
+      if (i < g.crossed) s += '<path d="M' + (x + 3) + ' ' + (y + 3) + 'L' + (x + c - 3) + ' ' + (y + c - 3) + 'M' + (x + c - 3) + ' ' + (y + 3) + 'L' + (x + 3) + ' ' + (y + c - 3) + '" stroke="var(--grid-x)" stroke-width="1.6" stroke-linecap="round"/>';
+    }
+    return s + "</svg>";
+  }
+  function visualHTML(v) {
+    if (!v) return "";
+    var h = '<div class="visual" role="img" aria-label="' + esc(v.alt) + '"><div class="grids">';
+    v.grids.forEach(function (g, i) { h += "<figure>" + gridSVG(g) + "<figcaption>Grid " + (i + 1) + "</figcaption></figure>"; });
+    return h + '</div><div class="legend">' + esc(v.legend) + "</div></div>";
+  }
+
+  /* ---------- render exam ---------- */
+  function renderQuestions() {
+    var html = "";
+    Q.forEach(function (q) {
+      var multi = q.type === "multi", sel = state.answers[q.id] || [];
+      html += '<article class="q" id="q' + q.id + '" aria-labelledby="qt' + q.id + '">';
+      html += '<div class="q-head"><span class="qnum">' + q.id + '</span><span class="badge ' + q.diff + '">' + q.diff + '</span><span class="lessontag">' + LESSONS[q.lesson].name + "</span></div>";
+      html += '<p class="source">' + sourceText(q) + "</p>";
+      html += '<p class="qtext" id="qt' + q.id + '">' + fmt(q.text) + "</p>";
+      if (q.hint) html += '<p class="hint">' + esc(q.hint) + "</p>";
+      html += visualHTML(q.visual);
+      html += '<div class="opts" role="' + (multi ? "group" : "radiogroup") + '" aria-labelledby="qt' + q.id + '">';
+      q.options.forEach(function (o, i) {
+        html += '<label class="opt' + (multi ? " multi" : "") + '"><input type="' + (multi ? "checkbox" : "radio") + '" name="q' + q.id + '" value="' + i + '"' + (sel.indexOf(i) > -1 ? " checked" : "") + '><span class="mark">' + LETTERS[i] + '</span><span class="otext">' + fmt(o) + "</span></label>";
+      });
+      html += "</div></article>";
+    });
+    el("questions").innerHTML = html;
+  }
+  function answeredCount() { return Q.filter(function (q) { return (state.answers[q.id] || []).length > 0; }).length; }
+  function updateProgress() {
+    var n = answeredCount(), p = Math.round(n / Q.length * 100);
+    el("progText").textContent = n + " of " + Q.length + " answered";
+    el("progPct").textContent = p + "%";
+    el("progBar").style.width = p + "%";
+    var chips = "";
+    Q.forEach(function (q) { chips += '<button type="button" class="chip' + ((state.answers[q.id] || []).length ? " done" : "") + '" data-q="' + q.id + '" aria-label="Question ' + q.id + ((state.answers[q.id] || []).length ? ", answered" : ", not answered") + '">' + q.id + "</button>"; });
+    el("chips").innerHTML = chips;
+  }
+  function jump(id) { var t = el("q" + id); if (t) { t.scrollIntoView({ behavior: "smooth", block: "start" }); var f = t.querySelector("input"); if (f) f.focus({ preventScroll: true }); } }
+
+  /* ---------- grading ---------- */
+  function grade() {
+    var res = Q.map(function (q) {
+      var given = (state.answers[q.id] || []).slice().map(Number);
+      return { q: q, given: given, ok: given.length > 0 && sameSet(given, q.correct) };
+    });
+    return res;
+  }
+
+  /* ---------- report ---------- */
+  function levelMessage(p) {
+    if (p >= 90) return "Excellent work. Unit 1 is very secure.";
+    if (p >= 75) return "Strong result. A little targeted revision will make it excellent.";
+    if (p >= 50) return "A fair start. Several skills need practice before the real exam.";
+    return "This exam was demanding. Focus on the revision plan below, one lesson at a time.";
+  }
+  function statusOf(p) { return p >= 75 ? "strong" : p >= 50 ? "mid" : "weak"; }
+  function statusLabel(s) { return s === "strong" ? "Secure" : s === "mid" ? "Developing" : "Needs revision"; }
+
+  function buildReport() {
+    var res = grade(), total = res.filter(function (r) { return r.ok; }).length, pct = Math.round(total / Q.length * 1000) / 10;
+    var name = state.name.trim();
+    var byDiff = { Medium: { c: 0, t: 0 }, Hard: { c: 0, t: 0 } };
+    var byLesson = {};
+    LESSON_ORDER.forEach(function (k) { byLesson[k] = { c: 0, t: 0, good: [], bad: [] }; });
+    res.forEach(function (r) {
+      byDiff[r.q.diff].t++; byLesson[r.q.lesson].t++;
+      if (r.ok) { byDiff[r.q.diff].c++; byLesson[r.q.lesson].c++; byLesson[r.q.lesson].good.push(r); }
+      else byLesson[r.q.lesson].bad.push(r);
+    });
+    var C = 2 * Math.PI * 52, dash = C * total / Q.length;
+    var ringColor = pct >= 75 ? "var(--good)" : pct >= 50 ? "var(--pencil)" : "var(--bad)";
+    var h = "";
+
+    h += '<section class="card scorecard"><div class="ring" role="img" aria-label="Score ' + total + ' out of 10"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--surface-2)" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="' + ringColor + '" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + dash.toFixed(1) + " " + C.toFixed(1) + '"/></svg><div class="t"><b>' + total + '</b><span>out of 10</span></div></div>';
+    h += '<div><div class="eyebrow">Parent report · Unit 1 Governorate Exam</div><h2>' + (name ? esc(name) + " scored " : "Score: ") + total + "/10 · <span class=\"pct\">" + pct + "%</span></h2><p>" + levelMessage(pct) + "</p></div></section>";
+
+    h += '<section class="card"><h3>How the questions went</h3><div class="split">';
+    ["Medium", "Hard"].forEach(function (d) {
+      h += '<div class="mini"><span class="badge ' + d + '">' + d + '</span><div><b>' + byDiff[d].c + "</b> of " + byDiff[d].t + " correct</div></div>";
+    });
+    var unans = res.filter(function (r) { return !r.given.length; }).length;
+    h += '<div class="mini"><span class="badge" style="background:var(--surface);color:var(--muted)">Unanswered</span><div><b>' + unans + "</b> question" + (unans === 1 ? "" : "s") + "</div></div></div></section>";
+
+    h += '<section class="card"><h3>Progress by lesson</h3>';
+    LESSON_ORDER.forEach(function (k) {
+      var b = byLesson[k], p = Math.round(b.c / b.t * 100), s = statusOf(p), L = LESSONS[k];
+      h += '<div class="lrow"><div class="lname">' + L.name + ' <span class="status ' + s + '">' + statusLabel(s) + "</span><small>" + esc(L.title) + " · Concept " + L.concept + '</small></div><div class="lscore">' + b.c + " / " + b.t + '</div><div class="lbar"><i class="' + s + '" style="width:' + p + '%"></i></div></div>';
+    });
+    h += "</section>";
+
+    h += '<section class="card"><h3>Strengths</h3>';
+    var anyGood = false, g = '<ul class="list ok">';
+    LESSON_ORDER.forEach(function (k) {
+      byLesson[k].good.forEach(function (r) { anyGood = true; g += "<li><b>" + LESSONS[k].name + ":</b> " + esc(r.q.skill) + " <span class=\"note\">(Q" + r.q.id + ", " + r.q.diff + ")</span></li>"; });
+    });
+    h += anyGood ? g + "</ul>" : "<p>No question was fully correct this time. That is a useful starting point: begin with the first revision tip below.</p>";
+    h += "</section>";
+
+    var weakLessons = LESSON_ORDER.filter(function (k) { return byLesson[k].bad.length; });
+    h += '<section class="card"><h3>Weak areas</h3>';
+    if (!weakLessons.length) h += "<p>Every question was correct. No weak areas found.</p>";
+    weakLessons.forEach(function (k) {
+      byLesson[k].bad.forEach(function (r) {
+        var q = r.q, slip = r.given.length ? q.slips[r.given[0]] : null;
+        if (q.type === "multi" && r.given.length) slip = q.slips[r.given.filter(function (i) { return q.correct.indexOf(i) < 0; })[0]] || "One of the two parts was missing or wrong. Add each piece back to check it.";
+        h += '<div class="weakitem"><div class="topic">' + esc(q.skill) + '</div><div class="meta">' + LESSONS[k].name + " · Question " + q.id + " · " + q.diff + " · " + esc(q.source) + '</div>';
+        h += '<div class="ans"><span class="bad">Chosen: ' + (r.given.length ? esc(optLabel(q, r.given)) : "Not answered") + '</span><span class="good">Correct: ' + esc(optLabel(q, q.correct)) + "</span></div>";
+        if (slip) h += '<div class="slip"><b>Likely slip:</b> ' + esc(slip) + "</div>";
+        h += '<div class="work"><b>Model solution:</b>' + stepsHTML(q) + "</div></div>";
+      });
+    });
+    h += "</section>";
+
+    h += '<section class="card"><h3>Revision recommendations</h3>';
+    if (!weakLessons.length) h += "<p>Keep skills fresh with 10 minutes of mixed decimal practice twice a week.</p>";
+    weakLessons.slice().sort(function (a, b) { return byLesson[a].c / byLesson[a].t - byLesson[b].c / byLesson[b].t; }).forEach(function (k, idx) {
+      var L = LESSONS[k];
+      h += '<div class="rec"><h4>' + (idx === 0 ? "Start here: " : "") + L.name + " · " + esc(L.title) + "</h4><ul>";
+      L.advice.forEach(function (a) { h += "<li>" + esc(a) + "</li>"; });
+      h += '</ul><div class="example">Example: ' + fmt(L.example) + "</div>";
+      h += '<p class="note" style="margin:8px 0 0">Practice idea: redo the exercise questions in the school book for this lesson, then ask your child to explain each answer aloud.</p></div>';
+    });
+    h += "</section>";
+
+    h += '<section class="card"><h3>Answer key and step-by-step solutions</h3><p class="note" style="margin-top:-6px">All 10 questions are solved below, with your answers marked.</p>' + solutionsHTML(res) + "</section>";
+
+    h += '<section class="card"><div class="btnrow"><button class="btn" id="copyBtn" type="button">Copy report text</button><button class="btn ghost" id="retakeBtn" type="button">Start a new attempt</button></div><div id="copySlot"></div></section>';
+    h += '<p class="note foot">Every question is a real governorate exam question taken from Unit 1 of the school book, which marks each one with the exam it came from (shown on each question). Where the book printed a written-answer question, four answer choices were added so it can be marked automatically. Scoring: 1 point per question, all-or-nothing.</p>';
+
+    el("reportView").innerHTML = h;
+    el("reportView")._text = reportText(name, total, pct, res, byLesson, byDiff);
+  }
+
+  function reportText(name, total, pct, res, byLesson, byDiff) {
+    var t = "UNIT 1 GOVERNORATE EXAM - PARENT REPORT\n" + (name ? "Student: " + name + "\n" : "") + "Score: " + total + "/10 (" + pct + "%)\n";
+    t += "Medium: " + byDiff.Medium.c + "/" + byDiff.Medium.t + " | Hard: " + byDiff.Hard.c + "/" + byDiff.Hard.t + "\n\nBY LESSON\n";
+    LESSON_ORDER.forEach(function (k) { t += "- " + LESSONS[k].name + " (" + LESSONS[k].title + "): " + byLesson[k].c + "/" + byLesson[k].t + "\n"; });
+    t += "\nSTRENGTHS\n";
+    var gs = res.filter(function (r) { return r.ok; });
+    t += gs.length ? gs.map(function (r) { return "- " + r.q.skill + " (Q" + r.q.id + ")"; }).join("\n") : "- None yet";
+    t += "\n\nWEAK AREAS\n";
+    var bs = res.filter(function (r) { return !r.ok; });
+    t += bs.length ? bs.map(function (r) { return "- Q" + r.q.id + " " + r.q.skill + " [" + LESSONS[r.q.lesson].name + "]: " + r.q.explain; }).join("\n") : "- None";
+    t += "\n\nREVISION\n";
+    var any = false;
+    LESSON_ORDER.forEach(function (k) { if (byLesson[k].bad.length) { any = true; t += "- " + LESSONS[k].name + ": " + LESSONS[k].advice[0] + " Example: " + LESSONS[k].example + "\n"; } });
+    if (!any) t += "- Keep practising mixed decimal questions.\n";
+    return t;
+  }
+
+  /* ---------- flow ---------- */
+  function showReport() {
+    buildReport();
+    el("examView").hidden = true; el("reportView").hidden = false;
+    window.scrollTo(0, 0);
+  }
+  function doSubmit() { state.submitted = true; save(); showReport(); }
+  function trySubmit() {
+    var missing = Q.filter(function (q) { return !(state.answers[q.id] || []).length; });
+    var slot = el("warnSlot");
+    if (!missing.length) { doSubmit(); return; }
+    slot.innerHTML = '<div class="warn" role="alert"><div><b>' + missing.length + " question" + (missing.length === 1 ? " is" : "s are") + " not answered:</b> " + missing.map(function (q) { return q.id; }).join(", ") + '. Blank answers score 0.</div><div class="btnrow"><button class="btn ghost" id="backBtn" type="button">Go back and answer</button><button class="btn" id="forceBtn" type="button">Submit anyway</button></div></div>';
+    el("backBtn").onclick = function () { slot.innerHTML = ""; jump(missing[0].id); };
+    el("forceBtn").onclick = doSubmit;
+  }
+  function reset() {
+    state = { answers: {}, name: "", submitted: false }; save();
+    el("studentName").value = "";
+    el("warnSlot").innerHTML = "";
+    el("keyView").hidden = true; el("keyBtn").textContent = "Show answer key"; el("keyBtn").setAttribute("aria-expanded", "false");
+    renderQuestions(); updateProgress();
+    el("reportView").hidden = true; el("examView").hidden = false;
+    window.scrollTo(0, 0);
+  }
+
+  document.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.matches && t.matches('#questions input')) {
+      var id = Number(t.name.slice(1)), q = Q[id - 1], v = Number(t.value);
+      if (q.type === "multi") {
+        var cur = (state.answers[id] || []).slice(), i = cur.indexOf(v);
+        if (t.checked && i < 0) cur.push(v); if (!t.checked && i > -1) cur.splice(i, 1);
+        state.answers[id] = cur;
+      } else state.answers[id] = [v];
+      save(); updateProgress(); el("warnSlot").innerHTML = "";
+    }
+  });
+  document.addEventListener("input", function (e) { if (e.target.id === "studentName") { state.name = e.target.value; save(); } });
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("button") : null; if (!t) return;
+    if (t.classList.contains("chip")) jump(t.getAttribute("data-q"));
+    else if (t.id === "submitBtn") trySubmit();
+    else if (t.id === "retakeBtn") reset();
+    else if (t.id === "keyBtn") {
+      var kv = el("keyView"), open = kv.hidden;
+      if (open) kv.innerHTML = solutionsHTML(null);
+      kv.hidden = !open; t.textContent = open ? "Hide answer key" : "Show answer key"; t.setAttribute("aria-expanded", String(open));
+    }
+    else if (t.id === "copyBtn") {
+      var txt = el("reportView")._text, slot = el("copySlot");
+      function fallback() { slot.innerHTML = '<p class="note">Copy is blocked here. Select the text below and copy it.</p><textarea class="copybox" id="copyBox" readonly></textarea>'; var b = el("copyBox"); b.value = txt; b.focus(); b.select(); }
+      try { navigator.clipboard.writeText(txt).then(function () { slot.innerHTML = '<p class="note">Report text copied.</p>'; }, fallback); } catch (err) { fallback(); }
+    }
+  });
+
+  load();
+  el("studentName").value = state.name || "";
+  renderQuestions(); updateProgress();
+  if (state.submitted) showReport();
+})();
+</script>
+
+</body></html>
